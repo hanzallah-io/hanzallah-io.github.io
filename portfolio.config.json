@@ -1,0 +1,80 @@
+{
+  "identity": {
+    "name": "Muhammad Hanzallah",
+    "barTitle": "HANZALLAH",
+    "terminalUser": "hanzallah",
+    "domain": "hanzallah-io.github.io",
+    "tagline": "Service running. Ruleset valid. Zero alerts.",
+    "github": "hanzallah-io",
+    "storagePrefix": "hanzallah-portfolio"
+  },
+  "about": {
+    "bio": "Data Science student at UET Lahore building a career in defensive security. Built a multi-VM SOC lab during a 90-day internship and runs a Proxmox homelab where I build, break and document real services.",
+    "extra": "Lahore, Pakistan · Open to SOC Analyst internships and junior blue team roles"
+  },
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/hanzallah-io" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/hanzallah-io" },
+    { "label": "Email", "url": "mailto:hanzallah.dev@gmail.com" },
+    { "label": "Resume", "url": "https://github.com/hanzallah-io/hanzallah-io.github.io/raw/main/assets/resume.pdf" }
+  ],
+  "work": [
+    {
+      "when": "21 Jun – 13 Sep 2026",
+      "title": "SOC Analyst Intern (Blue Team), Batch 2",
+      "org": "Cyberster",
+      "where": "Remote",
+      "desc": "Built a multi-VM SOC lab following an attack through the full pipeline: Telemetry → Detection → Investigation → Threat Intel → Incident Response → Forensics. Stack: Wazuh, Suricata, pfSense, Volatility 3, MITRE ATT&CK, NIST SP 800-61. Certificate of Completion and Letter of Experience received."
+    }
+  ],
+  "projects": [
+    {
+      "name": "SOC Blue Team Lab",
+      "tag": "SOC · Detection · Forensics",
+      "desc": "Multi-VM SOC lab built during a 90-day internship. Follows an attack through the full pipeline: Telemetry → Detection → Investigation → Threat Intel → Incident Response → Forensics.",
+      "long": "A documented, multi-VM SOC lab built during a 90-day internship at Cyberster. Covers the full detection-to-response pipeline: Wazuh agents on Windows/Linux endpoints, Suricata IDS on pfSense, MITRE ATT&CK mapping, NIST SP 800-61 incident response workflow, and Volatility 3 memory forensics.\n\nIncludes documented failures with root causes and fixes:\n- Silent detection failure: Wazuh rule matched but field name mismatch (data.win.eventdata.commandLine vs data.win.system.commandLine) caused zero alerts\n- Broken threat-intel integration: URLhaus API response schema changed; fixed by updating JSON parsing logic\n- pfSense firewall refused to boot: traced to virtio driver mismatch on Proxmox; fixed by switching to e1000 NIC model",
+      "githubRepo": "hanzallah-io/soc-blue-team-lab",
+      "shots": [
+        "shots/architecture.png",
+        "shots/forensic-analysis.png",
+        "shots/pfsense-firewall.png",
+        "shots/suricata-alert.png",
+        "shots/wazuh-agents.png",
+        "shots/wazuh-detection.png"
+      ],
+      "stack": ["Wazuh", "Suricata", "pfSense", "Volatility 3", "MITRE ATT&CK", "NIST SP 800-61", "Sigma", "Python"],
+      "url": "https://github.com/hanzallah-io/soc-blue-team-lab"
+    },
+    {
+      "name": "Proxmox Homelab",
+      "tag": "Infrastructure · Networking",
+      "desc": "Proxmox VE homelab on a repurposed laptop running DNS filtering, NAS, reverse proxy, VPN access and automated backups.",
+      "long": "Debian LXC containers on Proxmox VE: Pi-hole with Unbound as a local recursive resolver (HaGeZi and OISD blocklists), a Samba NAS, an nginx reverse proxy with a local mkcert CA for trusted HTTPS on .lab names, a Tailscale subnet router for remote access behind CGNAT, and weekly vzdump backups to the NAS. Includes a documented DNSSEC/NTP outage and its fix.\n\nProjects:\n1. Pi-hole DNS: network-wide ad/tracker blocking with local recursive resolver and curated blocklists. Debian LXC, Pi-hole, Unbound, HaGeZi, OISD. Post-mortem of a DNSSEC outage caused by a dead RTC battery and a DNS circular dependency.\n2. NAS: network file storage for lab and Windows clients. LXC, Samba, LVM.\n3. Backups: scheduled guest backups to the NAS. Proxmox vzdump.\n4. Reverse proxy + private CA: friendly hostnames with TLS from my own CA.\n5. Remote access: secure remote access without opening ports. Tailscale subnet router.\n6. Wazuh agents (status: Next): feed homelab telemetry into the SOC lab.",
+      "githubRepo": "hanzallah-io/homelab",
+      "shots": [
+        "shots/homelab--projects-01-proxmox-pihole-unbound-images-10-dashboard.png",
+        "shots/homelab--projects-02-nas-samba-images-nas-share-windows.png",
+        "shots/homelab--projects-03-backups-images-backup-job.png",
+        "shots/homelab--projects-04-reverse-proxy-local-ca-images-pve-lab-https.png",
+        "shots/homelab--projects-05-remote-access-tailscale-images-tailscale-status.png"
+      ],
+      "stack": ["Proxmox", "Pi-hole", "Unbound", "nginx", "Tailscale", "Samba", "Linux", "mkcert", "LVM", "vzdump"],
+      "url": "https://github.com/hanzallah-io/homelab"
+    }
+  ],
+  "talks": [],
+  "certifications": [
+    { "name": "SOC Analyst Internship, Batch 2", "issuer": "Cyberster", "year": "2026", "details": "Certificate of Completion & Letter of Experience" },
+    { "name": "Professional Diploma in Advanced Cybersecurity", "issuer": "PNY Training", "year": "2026", "details": "Includes CEH module" },
+    { "name": "MCSA", "issuer": "PNY Training", "year": "2025", "details": "" },
+    { "name": "CCNA", "issuer": "Cisco", "year": "2024", "details": "" }
+  ],
+  "wallRepos": [
+    ["hanzallah-io/soc-blue-team-lab", 3],
+    ["hanzallah-io/homelab", 2]
+  ],
+  "siteStack": [
+    { "name": "Vanilla JS", "via": "zero-build frontend" },
+    { "name": "Canvas 2D", "via": "intro + contribution ink" }
+  ]
+}

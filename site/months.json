@@ -1,0 +1,73 @@
+{
+ "from": "2026-01-01",
+ "to": "2026-11-28",
+ "fetchedAt": "2026-11-28T22:34:17.894Z",
+ "scope": "GitHub-attributed public commit contributions per repository and month",
+ "months": [
+  {
+   "month": "2026-01",
+   "top": []
+  },
+  {
+   "month": "2026-02",
+   "top": []
+  },
+  {
+   "month": "2026-03",
+   "top": []
+  },
+  {
+   "month": "2026-04",
+   "top": []
+  },
+  {
+   "month": "2026-05",
+   "top": []
+  },
+  {
+   "month": "2026-06",
+   "top": []
+  },
+  {
+   "month": "2026-07",
+   "top": []
+  },
+  {
+   "month": "2026-08",
+   "top": []
+  },
+  {
+   "month": "2026-09",
+   "top": []
+  },
+  {
+   "month": "2026-10",
+   "top": []
+  },
+  {
+   "month": "2026-11",
+   "top": [
+    {
+     "repo": "hanzallah-io",
+     "owner": "hanzallah-io",
+     "commits": 28
+    },
+    {
+     "repo": "homelab",
+     "owner": "hanzallah-io",
+     "commits": 13
+    },
+    {
+     "repo": "hanzallah-io.github.io",
+     "owner": "hanzallah-io",
+     "commits": 9
+    },
+    {
+     "repo": "soc-blue-team-lab",
+     "owner": "hanzallah-io",
+     "commits": 3
+    }
+   ]
+  }
+ ]
+}
