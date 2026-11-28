@@ -36,11 +36,9 @@
       "githubRepo": "hanzallah-io/soc-blue-team-lab",
       "shots": [
         "shots/architecture.png",
-        "shots/forensic-analysis.png",
-        "shots/pfsense-firewall.png",
+        "shots/wazuh-detection.png",
         "shots/suricata-alert.png",
-        "shots/wazuh-agents.png",
-        "shots/wazuh-detection.png"
+        "shots/forensic-analysis.png"
       ],
       "stack": ["Wazuh", "Suricata", "pfSense", "Volatility 3", "MITRE ATT&CK", "NIST SP 800-61", "Sigma", "Python"],
       "url": "https://github.com/hanzallah-io/soc-blue-team-lab"
@@ -52,11 +50,16 @@
       "long": "Debian LXC containers on Proxmox VE: Pi-hole with Unbound as a local recursive resolver (HaGeZi and OISD blocklists), a Samba NAS, an nginx reverse proxy with a local mkcert CA for trusted HTTPS on .lab names, a Tailscale subnet router for remote access behind CGNAT, and weekly vzdump backups to the NAS. Includes a documented DNSSEC/NTP outage and its fix.\n\nProjects:\n1. Pi-hole DNS: network-wide ad/tracker blocking with local recursive resolver and curated blocklists. Debian LXC, Pi-hole, Unbound, HaGeZi, OISD. Post-mortem of a DNSSEC outage caused by a dead RTC battery and a DNS circular dependency.\n2. NAS: network file storage for lab and Windows clients. LXC, Samba, LVM.\n3. Backups: scheduled guest backups to the NAS. Proxmox vzdump.\n4. Reverse proxy + private CA: friendly hostnames with TLS from my own CA.\n5. Remote access: secure remote access without opening ports. Tailscale subnet router.\n6. Wazuh agents (status: Next): feed homelab telemetry into the SOC lab.",
       "githubRepo": "hanzallah-io/homelab",
       "shots": [
-        "shots/homelab--projects-01-proxmox-pihole-unbound-images-10-dashboard.png",
-        "shots/homelab--projects-02-nas-samba-images-nas-share-windows.png",
-        "shots/homelab--projects-03-backups-images-backup-job.png",
-        "shots/homelab--projects-04-reverse-proxy-local-ca-images-pve-lab-https.png",
-        "shots/homelab--projects-05-remote-access-tailscale-images-tailscale-status.png"
+        "shots/homelab-pihole-dashboard.png",
+        "shots/homelab-pihole-query-log.png",
+        "shots/homelab-nas-smb-conf.png",
+        "shots/homelab-nas-windows-share.png",
+        "shots/homelab-backups-job.png",
+        "shots/homelab-pvesm-status.png",
+        "shots/homelab-reverse-proxy-lab-https.png",
+        "shots/homelab-reverse-proxy-nginx-log.png",
+        "shots/homelab-tailscale-status.png",
+        "shots/homelab-tailscale-machines.png"
       ],
       "stack": ["Proxmox", "Pi-hole", "Unbound", "nginx", "Tailscale", "Samba", "Linux", "mkcert", "LVM", "vzdump"],
       "url": "https://github.com/hanzallah-io/homelab"

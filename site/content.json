@@ -1,6 +1,6 @@
 {
  "owner": "hanzallah-io",
- "fetchedAt": "2026-11-28T22:34:17.894Z",
+ "fetchedAt": "2026-11-28T23:43:40.899Z",
  "about": {
   "repo": "hanzallah-io",
   "lines": [
@@ -52,33 +52,21 @@
      "xray": false
     },
     {
-     "file": "shots/forensic-analysis.png",
-     "source": "shots/forensic-analysis.png",
+     "file": "shots/wazuh-detection.png",
+     "source": "shots/wazuh-detection.png",
      "alt": "SOC Blue Team Lab screenshot 2",
-     "xray": false
-    },
-    {
-     "file": "shots/pfsense-firewall.png",
-     "source": "shots/pfsense-firewall.png",
-     "alt": "SOC Blue Team Lab screenshot 3",
      "xray": false
     },
     {
      "file": "shots/suricata-alert.png",
      "source": "shots/suricata-alert.png",
+     "alt": "SOC Blue Team Lab screenshot 3",
+     "xray": false
+    },
+    {
+     "file": "shots/forensic-analysis.png",
+     "source": "shots/forensic-analysis.png",
      "alt": "SOC Blue Team Lab screenshot 4",
-     "xray": false
-    },
-    {
-     "file": "shots/wazuh-agents.png",
-     "source": "shots/wazuh-agents.png",
-     "alt": "SOC Blue Team Lab screenshot 5",
-     "xray": false
-    },
-    {
-     "file": "shots/wazuh-detection.png",
-     "source": "shots/wazuh-detection.png",
-     "alt": "SOC Blue Team Lab screenshot 6",
      "xray": false
     }
    ],
@@ -108,10 +96,6 @@
     "\u0001IMG2\u0001",
     "",
     "\u0001IMG3\u0001",
-    "",
-    "\u0001IMG4\u0001",
-    "",
-    "\u0001IMG5\u0001",
     "",
     "[Visit](https://github.com/hanzallah-io/soc-blue-team-lab)"
    ]
@@ -148,33 +132,63 @@
    ],
    "images": [
     {
-     "file": "shots/homelab--projects-01-proxmox-pihole-unbound-images-10-dashboard.png",
-     "source": "shots/homelab--projects-01-proxmox-pihole-unbound-images-10-dashboard.png",
+     "file": "shots/homelab-pihole-dashboard.png",
+     "source": "shots/homelab-pihole-dashboard.png",
      "alt": "Proxmox Homelab screenshot 1",
      "xray": false
     },
     {
-     "file": "shots/homelab--projects-02-nas-samba-images-nas-share-windows.png",
-     "source": "shots/homelab--projects-02-nas-samba-images-nas-share-windows.png",
+     "file": "shots/homelab-pihole-query-log.png",
+     "source": "shots/homelab-pihole-query-log.png",
      "alt": "Proxmox Homelab screenshot 2",
      "xray": false
     },
     {
-     "file": "shots/homelab--projects-03-backups-images-backup-job.png",
-     "source": "shots/homelab--projects-03-backups-images-backup-job.png",
+     "file": "shots/homelab-nas-smb-conf.png",
+     "source": "shots/homelab-nas-smb-conf.png",
      "alt": "Proxmox Homelab screenshot 3",
      "xray": false
     },
     {
-     "file": "shots/homelab--projects-04-reverse-proxy-local-ca-images-pve-lab-https.png",
-     "source": "shots/homelab--projects-04-reverse-proxy-local-ca-images-pve-lab-https.png",
+     "file": "shots/homelab-nas-windows-share.png",
+     "source": "shots/homelab-nas-windows-share.png",
      "alt": "Proxmox Homelab screenshot 4",
      "xray": false
     },
     {
-     "file": "shots/homelab--projects-05-remote-access-tailscale-images-tailscale-status.png",
-     "source": "shots/homelab--projects-05-remote-access-tailscale-images-tailscale-status.png",
+     "file": "shots/homelab-backups-job.png",
+     "source": "shots/homelab-backups-job.png",
      "alt": "Proxmox Homelab screenshot 5",
+     "xray": false
+    },
+    {
+     "file": "shots/homelab-pvesm-status.png",
+     "source": "shots/homelab-pvesm-status.png",
+     "alt": "Proxmox Homelab screenshot 6",
+     "xray": false
+    },
+    {
+     "file": "shots/homelab-reverse-proxy-lab-https.png",
+     "source": "shots/homelab-reverse-proxy-lab-https.png",
+     "alt": "Proxmox Homelab screenshot 7",
+     "xray": false
+    },
+    {
+     "file": "shots/homelab-reverse-proxy-nginx-log.png",
+     "source": "shots/homelab-reverse-proxy-nginx-log.png",
+     "alt": "Proxmox Homelab screenshot 8",
+     "xray": false
+    },
+    {
+     "file": "shots/homelab-tailscale-status.png",
+     "source": "shots/homelab-tailscale-status.png",
+     "alt": "Proxmox Homelab screenshot 9",
+     "xray": false
+    },
+    {
+     "file": "shots/homelab-tailscale-machines.png",
+     "source": "shots/homelab-tailscale-machines.png",
+     "alt": "Proxmox Homelab screenshot 10",
      "xray": false
     }
    ],
@@ -209,6 +223,16 @@
     "\u0001IMG3\u0001",
     "",
     "\u0001IMG4\u0001",
+    "",
+    "\u0001IMG5\u0001",
+    "",
+    "\u0001IMG6\u0001",
+    "",
+    "\u0001IMG7\u0001",
+    "",
+    "\u0001IMG8\u0001",
+    "",
+    "\u0001IMG9\u0001",
     "",
     "[Visit](https://github.com/hanzallah-io/homelab)"
    ]

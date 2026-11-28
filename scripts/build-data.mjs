@@ -342,17 +342,86 @@ if (FETCH_GH) {
   }
   write("site/months.json", { from: snapshot.contributions.from, to: TODAY, fetchedAt: iso, scope: "GitHub-attributed public commit contributions per repository and month", months });
 
-  const LANG = { ts: "js", tsx: "js", js: "js", jsx: "js", mjs: "js", rs: "rust", go: "c", cs: "c", kt: "c", java: "c", rb: "ruby", py: "python", rules: "c", xml: "c", md: "c", yml: "c", yaml: "c", conf: "c", cfg: "c" };
-  const wallRepos = CONFIG.wallRepos?.length ? CONFIG.wallRepos : owned.slice(0, 5).map((r) => [r.full_name, 2]);
+  const CODE_EXTS = new Set([
+    "py", "sh", "bash", "zsh", "fish", "conf", "cfg", "ini", "yml", "yaml", "json", "xml",
+    "rules", "js", "ts", "ps1", "toml", "service", "tf", "hcl", "dockerfile", "Dockerfile",
+    "nginx", "apache", "cnf", "config", "env", "example", "template", "snippet"
+  ]);
+  const EXCLUDE_DIRS = ["docs-archive", "assets", "images", "docs", ".github", "node_modules", "dist", "vendor", "build", "target"];
+  const EXCLUDE_FILES = ["LICENSE", "CHANGELOG.md", "README.md", "CHANGELOG", "LICENSE.txt", "COPYING"];
+  const EXCLUDE_PATTERNS = [
+    /shields\.io/i,
+    /<img/i,
+    /<p\s+align/i,
+    /<h[1-6]/i,
+    /<br/i,
+    /[^\x00-\x7F]/  // non-ASCII
+  ];
+
+  // Filter function for wall code
+  function isGoodWallFile(path, size) {
+    const ext = path.split(".").pop().toLowerCase();
+    if (!CODE_EXTS.has(ext)) return false;
+    if (size < 200 || size > 15000) return false;
+    const parts = path.split("/");
+    if (parts.some(p => EXCLUDE_DIRS.includes(p))) return false;
+    if (EXCLUDE_FILES.some(f => path.endsWith(f) || path === f)) return false;
+    if (/test|spec|mock|\.min\.|generated|vendor|node_modules/i.test(path)) return false;
+    return true;
+  }
+
+  function cleanWallLines(text) {
+    return text
+      .replace(/\t/g, "  ")
+      .split("\n")
+      .map(l => l.replace(/\s+$/, ""))
+      .filter(l => {
+        if (!l.trim()) return false;
+        if (EXCLUDE_PATTERNS.some(p => p.test(l))) return false;
+        if (l.length > 200) return false;
+        return true;
+      })
+      .slice(0, 100);
+  }
+
+  const wallRepos = CONFIG.wallRepos?.length ? CONFIG.wallRepos : [
+    ["hanzallah-io/soc-blue-team-lab", 12],
+    ["hanzallah-io/homelab", 10]
+  ];
   const files = [];
   for (const [full, n] of wallRepos) {
     const r = ghTry(`repos/${full}`);
     if (!r) continue;
     const tree = ghTry(`repos/${full}/git/trees/${r.default_branch}?recursive=1`)?.tree || [];
-    const pick = tree.filter((f) => f.type === "blob" && LANG[f.path.split(".").pop()] && f.size > 800 && f.size < 8000 && !/test|spec|mock|node_modules|dist|vendor|\.min\.|generated/i.test(f.path)).slice(0, n);
-    for (const f of pick) {
+    const candidates = tree
+      .filter(f => f.type === "blob" && isGoodWallFile(f.path, f.size))
+      .sort((a, b) => {
+        // Prefer certain paths
+        const score = (p) => {
+          let s = 0;
+          if (/\.(rules|py|sh|conf|cfg|yml|yaml|json|xml|toml|service)$/i.test(p)) s += 10;
+          if (/wazuh|suricata|detection|rule|decoder|script|config|playbook|integrat/i.test(p)) s += 5;
+          if (p.includes("config") || p.includes("script")) s += 3;
+          return s;
+        };
+        return score(b.path) - score(a.path);
+      })
+      .slice(0, n);
+
+    for (const f of candidates) {
       const text = ghRaw(`repos/${full}/git/blobs/${f.sha}`);
-      files.push({ repo: full.split("/")[1], path: f.path, sha: f.sha, lang: LANG[f.path.split(".").pop()], firstLine: 1, url: `https://github.com/${full}/blob/${f.sha}/${f.path}`, lines: text.replace(/\t/g, "  ").split("\n").slice(0, 80).map((l) => l.replace(/\s+$/, "")) });
+      const cleanLines = cleanWallLines(text);
+      if (cleanLines.length >= 5) {
+        files.push({
+          repo: full.split("/")[1],
+          path: f.path,
+          sha: f.sha,
+          lang: f.path.split(".").pop().toLowerCase(),
+          firstLine: 1,
+          url: `https://github.com/${full}/blob/${f.sha}/${f.path}`,
+          lines: cleanLines
+        });
+      }
     }
   }
   const wallThemes = palettes.map((t) => ({ name: slug(t.name), light: t.light, source: "built-in palette", accent: t.accent, bg: t.bg, fg: t.fg, selection: t.accent, selectionText: t.bg, kinds: t.kinds, cursorline: t.cursorline }));
