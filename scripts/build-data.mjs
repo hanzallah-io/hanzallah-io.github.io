@@ -48,11 +48,6 @@ function syncIdentity() {
   const ghUrl = `https://github.com/${encodeURIComponent(OWNER)}`;
   const barTitle = esc(ID.barTitle || ID.name.toUpperCase());
 
-  // favicon.svg
-  let fav = read("favicon.svg");
-  fav = fav.replace(/<title>[^<]*<\/title>/, `<title>${domain}</title>`);
-  write("favicon.svg", fav);
-
   // index.html
   let idx = read("index.html");
   idx = idx

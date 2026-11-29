@@ -64,7 +64,7 @@ python3 serve.py
 
 1. **Content:** edit `portfolio.config.json` (`identity`, `about`, `links`, `work`, `projects`, `certifications`), then rebuild.
 2. **Screenshots:** drop images into `site/shots/` and list them under a project's `"shots"` in the config.
-3. **Logo:** the `>_` terminal mark is defined in four places (edit all to change it): `favicon.svg`, `index.html`, `site/index.html` and `MARK` in `site/wheel.js`.
+3. **Logo:** the logo is `assets/logo.png` and the favicon files (`favicon.png`, `favicon.ico`).
 4. **Rebuild:** `node scripts/build-data.mjs --fetch-github`
 
 ---

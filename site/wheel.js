@@ -1,7 +1,12 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const logoImg = new Image();
+logoImg.src = "/assets/logo.png?v=2";
+const wheelInstances = new Set();
+logoImg.onload = () => { for (const w of wheelInstances) w.recolor(); };
+
 const WHEEL = { radius: 520, step: 0.155, reach: 0.82, box: [150, 94], small: 0.64, tilt: 0.55, rim: 96, pad: 150, drag: 64, response: 0.34 };
 const INK = { seed: 4014, peaks: 0.62, reach: 48, single: 26, form: 2800, tail: 1.12, sway: 1400, swing: 0.3, reachOut: 1.6, cycles: 2.5 };
-const MARK = ["M16 20l16 12-16 12", "M36 46h16"];
+const MARK = [];
 const TAU = Math.PI * 2;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const smooth = (v) => {
@@ -269,12 +274,12 @@ function paintTile(kind, { colors, palettes, stack, wordmark }) {
       g.lineTo(w - 8, y);
       g.stroke();
     }
-    const s = 0.62;
+    const sz = 36;
     g.save();
-    g.translate((w - 88 * s) / 2, 12);
-    g.scale(s, s);
-    g.fillStyle = `rgba(${colors.ink},0.92)`;
-    for (const d of MARK) g.fill(new Path2D(d));
+    g.translate((w - sz) / 2, (h - sz) / 2);
+    if (logoImg.complete && logoImg.naturalWidth) {
+      g.drawImage(logoImg, 0, 0, sz, sz);
+    }
     g.restore();
   } else if (kind === "stack") {
     const list = stack ? [...stack.languages, ...stack.tools, ...stack.site].filter((item) => item.icon?.path) : [];
@@ -731,7 +736,7 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
     drawInk();
   });
 
-  return {
+  const api = {
     step,
     select,
     current: () => ({ item: items[index()], index: index() }),
@@ -756,6 +761,7 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
       drawInk();
     },
     destroy() {
+      wheelInstances.delete(api);
       live = false;
       cancelAnimationFrame(raf);
       cancelAnimationFrame(inkRaf);
@@ -764,4 +770,6 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
       host.removeEventListener("wheel", onWheel);
     },
   };
+  wheelInstances.add(api);
+  return api;
 }
