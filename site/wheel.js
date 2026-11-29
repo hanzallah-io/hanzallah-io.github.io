@@ -1,8 +1,11 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const logoImg = new Image();
-logoImg.src = "/assets/logo.png?v=2";
+logoImg.src = "/assets/logo.png?v=3";
+const portraitImg = new Image();
+portraitImg.src = "/assets/logo-source.png";
 const wheelInstances = new Set();
 logoImg.onload = () => { for (const w of wheelInstances) w.recolor(); };
+portraitImg.onload = () => { for (const w of wheelInstances) w.recolor(); };
 
 const WHEEL = { radius: 520, step: 0.155, reach: 0.82, box: [150, 94], small: 0.64, tilt: 0.55, rim: 96, pad: 150, drag: 64, response: 0.34 };
 const INK = { seed: 4014, peaks: 0.62, reach: 48, single: 26, form: 2800, tail: 1.12, sway: 1400, swing: 0.3, reachOut: 1.6, cycles: 2.5 };
@@ -110,8 +113,9 @@ function inkData({ cx, cy, R, a0, a1, values }) {
       const dev = (rnd() - 0.5) * 0.95;
       const dir = out ? aa + dev : aa + Math.PI + dev;
       const base = R + (out ? 1.4 : -1.4);
-      const L = (4 + reach * strength) * (0.18 + rnd() ** 1.35) * (out ? 1 : 0.42);
-      const bw = 0.55 + 1.9 * strength * (0.35 + rnd() * 0.65);
+      // Increase base length multiplier to make tendrils span further
+      const L = (8 + reach * strength * 1.5) * (0.22 + rnd() ** 1.25) * (out ? 1 : 0.5);
+      const bw = 0.65 + 2.2 * strength * (0.35 + rnd() * 0.65);
       const tendril = { day, aa, x0: cx + Math.cos(aa) * base, y0: cy + Math.sin(aa) * base, dir, L, bw, curl: (rnd() - 0.5) * 0.45 * L, delay: late() * 0.5, twig: null };
       if (L > 15 && rnd() < 0.65) tendril.twig = { at: 0.35 + rnd() * 0.3, turn: (rnd() < 0.5 ? -1 : 1) * (0.35 + rnd() * 0.4), L: L * (0.25 + rnd() * 0.3), curl: (rnd() - 0.5) * 3 };
       tendrils.push(tendril);
@@ -128,12 +132,31 @@ function inkData({ cx, cy, R, a0, a1, values }) {
     const pts = 22;
     const rad = Array.from({ length: pts }, () => rb * (0.55 + rnd() * 0.9));
     blobs.push({ day: i, a, soft: rad.map((r, k) => (r + rad[(k + 1) % pts] + rad[(k + pts - 1) % pts]) / 3) });
-    spray(i, a, s, Math.round(10 + 30 * s), INK.reach);
+    // Enforce minimum spray strength and count
+    const minStrength = 0.3;
+    const minCount = 15;
+    spray(i, a, Math.max(s, minStrength), Math.max(Math.round(10 + 30 * s), minCount), INK.reach);
   }
   values.forEach((v, k) => {
     if (v < p90 || kept.some((i) => Math.abs(i - k) <= 3)) return;
-    spray(k, angleOf(k), 0.25 + 0.3 * Math.min(1, v / (p90 * 2)), 1 + Math.floor(rnd() * 3), INK.single);
+    // Enforce minimum spray for non-peak points too, to keep it full
+    const strength = Math.max(0.25 + 0.3 * Math.min(1, v / (p90 * 2)), 0.2);
+    spray(k, angleOf(k), strength, Math.max(1 + Math.floor(rnd() * 3), 4), INK.single);
   });
+
+  // Add background spray distributed along the arc independent of data peaks
+  // Ensures the burst always spans the left edge at mid-height with multiple positions
+  const bgCount = 8; // number of background spray centers
+  for (let i = 0; i < bgCount; i++) {
+    const t = (i + 0.5) / bgCount;
+    const bgAngle = a0 + t * (a1 - a0);
+    const bgStrength = 0.5 + rnd() * 0.3; // stronger for longer tendrils
+    // Use much larger reach so tendrils span visually across the left edge
+    // Scale with R (wheel radius) to maintain proportion across viewports
+    const bgReach = INK.reach * 3.5 * (0.8 + rnd() * 0.4);
+    spray(-1 - i, bgAngle, bgStrength, 18 + Math.floor(rnd() * 12), bgReach);
+  }
+
   return { cx, cy, R, a0, a1, N, ring, blobs, tendrils, drops, hairs, angleOf, peaks: kept.length, quiet: quiet.reduce((s, q) => s + q, 0) };
 }
 
@@ -263,9 +286,12 @@ function paintTile(kind, { colors, palettes, stack, wordmark }) {
   canvas.height = h * 2;
   const g = canvas.getContext("2d");
   g.scale(2, 2);
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = "high";
   g.fillStyle = colors.paper;
   g.fillRect(0, 0, w, h);
   if (kind === "about") {
+    // Scanline background
     g.strokeStyle = `rgba(${colors.ink},0.14)`;
     g.lineWidth = 0.6;
     for (let y = 8; y < h - 6; y += 4) {
@@ -274,13 +300,24 @@ function paintTile(kind, { colors, palettes, stack, wordmark }) {
       g.lineTo(w - 8, y);
       g.stroke();
     }
-    const sz = 36;
-    g.save();
-    g.translate((w - sz) / 2, (h - sz) / 2);
-    if (logoImg.complete && logoImg.naturalWidth) {
-      g.drawImage(logoImg, 0, 0, sz, sz);
+    // Portrait: full-bleed cover, centered on face (hair, ears, chin visible)
+    // No inner border — card CSS handles selection border and clipping
+    if (portraitImg.complete && portraitImg.naturalWidth) {
+      const srcW = portraitImg.naturalWidth;
+      const srcH = portraitImg.naturalHeight;
+      // Square crop from source (max possible), shifted up for face centering, slight left shift for head centering
+      const cropSize = Math.min(srcW, srcH); // max square crop from source
+      const srcX = (srcW - cropSize) / 2 - cropSize * 0.02; // shift crop ~2% left to center head horizontally
+      const srcY = (srcH - cropSize) * 0.33; // shifted up to center on face (hair, ears, chin visible)
+      // Draw to cover entire card with zoom-out: scale crop down ~6% so hair isn't touching edge
+      const zoomOut = 1.06; // 6% zoom out = show 6% more of the crop
+      const scale = Math.max(w / cropSize, h / cropSize) / zoomOut;
+      const drawW = cropSize * scale;
+      const drawH = cropSize * scale;
+      const dx = (w - drawW) / 2;
+      const dy = (h - drawH) / 2;
+      g.drawImage(portraitImg, srcX, srcY, cropSize, cropSize, dx, dy, drawW, drawH);
     }
-    g.restore();
   } else if (kind === "stack") {
     const list = stack ? [...stack.languages, ...stack.tools, ...stack.site].filter((item) => item.icon?.path) : [];
     const seen = new Set();
