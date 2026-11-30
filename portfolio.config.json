@@ -2,8 +2,9 @@
   "identity": {
     "name": "Muhammad Hanzallah",
     "barTitle": "HANZALLAH",
-    "terminalUser": "hanzallah",
-    "domain": "hanzallah-io.github.io",
+    "terminalUser": "root",
+    "terminalHost": "hanzallah",
+    "domain": "hanzallah-io",
     "tagline": "Service running. Ruleset valid. Zero alerts.",
     "github": "hanzallah-io",
     "storagePrefix": "hanzallah-portfolio"

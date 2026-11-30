@@ -112,7 +112,7 @@ function row(segments, className = "") {
 }
 
 export function prompt(cwd, branch) {
-  return [["hanzallah", "t-user"], ["@dev", "t-host"], " ", [cwd, "t-path"], ...(branch ? [" ", [`(${branch})`, "t-git"]] : [])];
+  return [["root", "t-user"], ["@hanzallah", "t-host"], " ", [cwd, "t-path"], ...(branch ? [" ", [`(${branch})`, "t-git"]] : [])];
 }
 
 function buildCalendar({ days, months = [], done = "" }) {
