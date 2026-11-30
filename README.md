@@ -66,6 +66,7 @@ python3 serve.py
 2. **Screenshots:** drop images into `site/shots/` and list them under a project's `"shots"` in the config.
 3. **Logo:** the logo is `assets/logo.png` and the favicon files (`favicon.png`, `favicon.ico`).
 4. **Rebuild:** `node scripts/build-data.mjs --fetch-github`
+5. **Stats:** LinkedIn followers, lab days, homelab projects, certs, and tools are set manually in `portfolio.config.json` under `stats`. Rebuild after editing.
 
 ---
 

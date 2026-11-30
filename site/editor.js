@@ -37,6 +37,7 @@ const load = (url) =>
   });
 const [content, themeData, snapshot, stack, months] = await Promise.all([load("content.json"), load("/themes.json"), load("/github-snapshot.json"), load("stack.json").catch(() => null), load("months.json").catch(() => null)]);
 const themes = themeData.themes;
+const stats = content.stats || {};
 const palettes = new Map(content.palettes.map((theme) => [key(theme.name), theme]));
 const days = snapshot.contributions.days;
 
@@ -278,9 +279,15 @@ function refit() {
   }
 }
 
-const pad = (label) => label.padEnd(9);
+const pad = (label) => label.padEnd(14);
 const num = (value) => fmt(value ?? 0).padStart(6);
-const fact = (label, value, extra = []) => ({ segments: [[pad(label), "t-key"], [num(value), "md-num"], ...extra] });
+const fact = (label, value, extra = []) => {
+  const numVal = typeof value === 'number' ? value : Number(value);
+  const isNum = !isNaN(numVal) && typeof value !== 'string';
+  const display = isNum ? num(numVal) : String(value ?? "");
+  const className = isNum ? "md-num" : "md-code";
+  return { segments: [[pad(label), "t-key"], [display, className], ...extra] };
+};
 const month = (iso) => iso.slice(0, 7);
 
 function starShare(stars) {
@@ -350,14 +357,17 @@ function aboutSpec() {
       },
       {
         cmd: `fetch ${about.name}`,
-        out: [
-          fact("followers", snapshot.followers),
-          fact("stars", snapshot.stars.total, [[`  own ${fmt(snapshot.stars.own)} · marketplace ${fmt(snapshot.stars.marketplace)}`, "t-dim"]]),
-          fact("repos", snapshot.stars.repositoryCount),
-          fact("contribs", snapshot.contributions.total, [[`  ${snapshot.contributions.from} → ${snapshot.contributions.to}`, "t-dim"]]),
-        ],
+        out: (stats.items || []).map((item) => fact(item.label, item.value)),
       },
-      { cmd: "ls links/", out: [{ segments: about.links.flatMap((link, k) => [...(k ? ["   "] : []), [link.name, "", link.url]]) }] },
+      { cmd: "ls links/", out: [{ segments: [
+  ["github", "", "https://github.com/hanzallah-io"],
+  ["   ", "t-dim"],
+  ["linkedin", "", "https://linkedin.com/in/hanzallah-io"],
+  ["   ", "t-dim"],
+  ["resume", "", "assets/resume.pdf"],
+  ["   ", "t-dim"],
+  ["email", "", "mailto:hanzallah.dev@gmail.com"]
+] }] },
       ...(stack ? [] : [calendarBlock()]),
     ],
   };
@@ -555,7 +565,9 @@ function barView(entry) {
   if (entry.kind === "talks") return [["TALKS", String((content.talks || []).length)], ["COUNTRIES", "4"], ["SINCE", "2022"]];
   if (entry.kind === "more") return [["PROJECTS", String(childrenOf("more").length)]];
   if (entry.kind === "stack") return [["LANGS", String(stack.languages.length)], ["TOOLS", String(stack.tools.length)], ["AI", String(stack.ai?.length ?? 0)]];
-  return [["REPOS", fmt(snapshot.stars.repositoryCount)], ["STARS", fmt(snapshot.stars.total)], ["FOLLOWERS", fmt(snapshot.followers)]];
+  const items = (stats.items || []).map((item) => [item.label.toUpperCase(), item.value]);
+  if (narrow.matches) return items.filter((_, i) => ![2, 5].includes(i)).slice(0, 5);
+  return items;
 }
 
 function open(entry) {

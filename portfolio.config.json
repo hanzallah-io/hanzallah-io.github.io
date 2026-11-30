@@ -80,5 +80,18 @@
   "siteStack": [
     { "name": "Vanilla JS", "via": "zero-build frontend" },
     { "name": "Canvas 2D", "via": "intro + contribution ink" }
-  ]
+  ],
+  "stats": {
+    "linkedinFollowers": "2.5k",
+    "linkedinFollowersUpdated": "2026-11",
+    "items": [
+      { "label": "linkedin", "value": "2.5k" },
+      { "label": "soc lab", "value": "90 days" },
+      { "label": "lab phases", "value": "7" },
+      { "label": "homelab", "value": "5 projects" },
+      { "label": "certs", "value": "4" },
+      { "label": "tools", "value": "10+" },
+      { "label": "status", "value": "open to roles" }
+    ]
+  }
 }

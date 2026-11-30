@@ -394,13 +394,19 @@ a.md-link:hover {
   grid-row: 3;
   display: flex;
   align-items: flex-start;
-  gap: calc(4 * var(--cell-w));
+  gap: calc(2 * var(--cell-w));
   min-width: 0;
   padding-top: 7px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   border-top: 1px solid color-mix(in srgb, var(--dim) 32%, transparent);
   color: var(--ink);
   white-space: nowrap;
+}
+
+.bar::-webkit-scrollbar {
+  display: none;
 }
 
 .bar p {
@@ -411,7 +417,7 @@ a.md-link:hover {
   display: grid;
   flex: 0 0 auto;
   gap: 5px;
-  min-width: calc(29 * var(--cell-w));
+  min-width: calc(22 * var(--cell-w));
 }
 
 .bar-title {
@@ -462,7 +468,7 @@ a.md-link:hover {
 .bar-state {
   display: flex;
   flex: 0 0 auto;
-  gap: calc(4 * var(--cell-w));
+  gap: calc(2.5 * var(--cell-w));
 }
 
 .bar .col {

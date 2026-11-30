@@ -442,6 +442,7 @@ const aboutLines = [
 ];
 const about = { repo: OWNER, lines: aboutLines };
 const themeThumbs = Object.fromEntries(themes.map((t) => [t.slug, `assets/themes/${t.slug}.svg`]));
+const stats = CONFIG.stats || {};
 write("site/content.json", {
   owner: OWNER,
   fetchedAt: iso,
@@ -454,6 +455,7 @@ write("site/content.json", {
   talks: CONFIG.talks || [],
   links: CONFIG.links || [],
   more: MORE,
+  stats: { linkedinFollowers: stats.linkedinFollowers, linkedinFollowersUpdated: stats.linkedinFollowersUpdated, items: stats.items || [] },
 });
 write("themes.json", { source: "built-in palettes", snapshot: TODAY, themes });
 console.log(`done (${FETCH_GH ? "online" : "offline"}): ${projects.length} projects, ${themes.length} themes`);
