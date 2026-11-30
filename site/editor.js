@@ -17,7 +17,7 @@ const make = (tag, className, text) => {
 const key = (value) => String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
 const fmt = (value) => Math.round(value).toLocaleString("en-US").replace(/,/g, "'");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const narrow = matchMedia("(max-width: 700px)");
+const narrow = matchMedia("(max-width: 899px)");
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const editor = $(".editor");
@@ -288,6 +288,8 @@ const fact = (label, value, extra = []) => {
   const className = isNum ? "md-num" : "md-code";
   return { segments: [[pad(label), "t-key"], [display, className], ...extra] };
 };
+// Keep description/stack rows label-aligned too
+const statRow = (label, value, cls = "md-code") => ({ segments: [[pad(label), "t-key"], [value, cls]] });
 const month = (iso) => iso.slice(0, 7);
 
 function starShare(stars) {
@@ -305,27 +307,31 @@ function room(used) {
 }
 
 function projectSpec(project) {
-  const { share, note } = starShare(project.stars || 0);
-  const out = [
-    { segments: [[project.repo, "md-h md-h1"]] },
-    ...(project.description ? [{ segments: [project.description], className: "t-dim" }] : []),
-    { segments: [" "] },
-    fact("stars", project.stars, ["  ", ...gauge(share / 100, 17 + note.length), ...(note ? [[note, "t-dim"]] : [])]),
-    fact("forks", project.forks),
-    fact("watch", project.watchers),
-    fact("commits", project.commits),
-    ...Object.entries(project.counts || {}).map(([name, value]) => fact(name, value)),
-    fact("files", project.files),
-    { segments: [[pad("lang"), "t-key"], [project.language || "—", "md-code"], ...(project.license ? [["  " + project.license, "t-dim"]] : [])] },
-    { segments: [[pad("since"), "t-key"], project.created || "—", ["  pushed ", "t-dim"], project.pushed] },
-  ];
+  const rows = [];
+  // description
+  if (project.description) rows.push({ segments: [project.description], className: "t-dim" });
+  // spacer
+  rows.push({ segments: [" "] });
+  // stack
+  if (project.stack?.length) rows.push({ segments: [[pad("stack"), "t-key"], [project.stack.join(" · "), "md-code"]] });
+  // commits
+  if (project.commits != null) rows.push(fact("commits", project.commits));
+  // files
+  if (project.files != null) rows.push(fact("files", project.files));
+  // lang
+  if (project.language) rows.push({ segments: [[pad("lang"), "t-key"], [project.language, "md-code"]] });
+  // since (created)
+  if (project.created) rows.push({ segments: [[pad("since"), "t-key"], [project.created, "md-code"]] });
+  // pushed
+  if (project.pushed) rows.push({ segments: [[pad("pushed"), "t-key"], [project.pushed, "md-code"]] });
+
   const url = project.url;
   return {
-    cwd: `~/P/${project.repo}`,
+    cwd: `~/${project.repo}`,
     branch: project.branch || "main",
     shots: project.images.map((image, index) => ({ ...image, repo: project.repo, file: image.file, name: image.label || fileLabel(image, index) })),
     blocks: [
-      { cmd: `fetch ${project.repo}`, out },
+      { cmd: `fetch ${project.repo}`, out: rows },
       { cmd: "ls shots/", viewer: true },
       { cmd: `open ${url.replace(/^https:\/\//, "")}`, link: { text: url.replace(/^https:\/\//, ""), href: url } },
     ],

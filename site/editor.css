@@ -63,6 +63,9 @@ body {
   position: absolute;
   right: var(--cell-w);
   top: calc(3 * var(--cell-h));
+  display: flex;
+  align-items: center;
+  gap: calc(2.8 * var(--cell-w));
 }
 
 .switch a {
@@ -71,6 +74,18 @@ body {
   min-height: 0;
   font: 400 12px/13px "Plex Mono", ui-monospace, monospace;
   letter-spacing: 0;
+  color: var(--ink);
+  opacity: 0.8;
+  text-decoration: none;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+
+.switch a:hover {
+  opacity: 1;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .editor {
@@ -1750,7 +1765,7 @@ a.md-link:hover {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 899px) {
   .editor {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: calc(2 * var(--cell-h)) minmax(0, 1fr);
@@ -1781,6 +1796,15 @@ a.md-link:hover {
     color: var(--ink);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .switch {
+    gap: calc(1.6 * var(--cell-w));
+    right: calc(1 * var(--cell-w));
+  }
+
+  .switch a {
+    font: 400 11px/13px "Plex Mono", ui-monospace, monospace;
   }
 
   .tab-toggle {

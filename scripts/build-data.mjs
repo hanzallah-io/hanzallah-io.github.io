@@ -42,11 +42,21 @@ const wrap = (text, width = 76) => {
 
 // ---------- 1. Sync HTML / JS / SVG identity ----------
 function syncIdentity() {
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = (s) => s.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, '"');
   const domain = esc(ID.domain);
   const tagline = esc(ID.tagline);
   const ghUrl = `https://github.com/${encodeURIComponent(OWNER)}`;
   const barTitle = esc(ID.barTitle || ID.name.toUpperCase());
+
+  // Build header nav from config links (github, linkedin, resume)
+  const headerLinks = (CONFIG.links || [])
+    .filter(l => ["GitHub", "LinkedIn", "Resume"].includes(l.label))
+    .map(l => {
+      const isExternal = l.url.startsWith("http");
+      const target = isExternal ? ` target="_blank" rel="noopener"` : "";
+      return `<a href="${esc(l.url)}"${target}>${esc(l.label.toLowerCase())}</a>`;
+    })
+    .join("  ");
 
   // index.html
   let idx = read("index.html");
@@ -54,7 +64,7 @@ function syncIdentity() {
     .replace(/<title>[^<]*<\/title>/, `<title>Muhammad Hanzallah | Blue Team · SOC Analyst</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Muhammad Hanzallah — Blue Team · SOC Analyst. Data Science student at UET Lahore building a career in defensive security. Multi-VM SOC lab, Proxmox homelab, Wazuh, Suricata, Volatility 3, MITRE ATT&CK.">`)
     .replace(/(<a class="brand"[^>]*>.*?<span>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
-    .replace(/<a href="https:\/\/github\.com\/[^"]*" rel="me">github<\/a>/, `<a href="${ghUrl}" rel="me">github</a>`)
+    .replace(/<nav class="switch" aria-label="Elsewhere">[\s\S]*?<\/nav>/, `<nav class="switch" aria-label="Elsewhere">${headerLinks}</nav>`)
     .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — ${tagline}</h1>`)
     .replace(/<p class="note" aria-hidden="true">\/\/ [^<]*<\/p>/, `<p class="note" aria-hidden="true">// ${tagline}</p>`);
   write("index.html", idx);
@@ -65,7 +75,7 @@ function syncIdentity() {
     .replace(/<title>[^<]*<\/title>/, `<title>Muhammad Hanzallah | Blue Team · SOC Analyst</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Muhammad Hanzallah — Blue Team · SOC Analyst. Data Science student at UET Lahore building a career in defensive security. Multi-VM SOC lab, Proxmox homelab, Wazuh, Suricata, Volatility 3, MITRE ATT&CK.">`)
     .replace(/(<a class="brand"[^>]*>.*?<span>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
-    .replace(/<a href="https:\/\/github\.com\/[^"]*" rel="me">github<\/a>/, `<a href="${ghUrl}" rel="me">github</a>`)
+    .replace(/<nav class="switch" aria-label="Elsewhere">[\s\S]*?<\/nav>/, `<nav class="switch" aria-label="Elsewhere">${headerLinks}</nav>`)
     .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — work, projects, talks and themes.</h1>`)
     .replace(/<span class="bar-title">[^<]*<\/span>/, `<span class="bar-title">${barTitle}</span>`);
   write("site/index.html", sIdx);

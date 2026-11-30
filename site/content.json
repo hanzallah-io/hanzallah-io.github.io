@@ -1,6 +1,6 @@
 {
  "owner": "hanzallah-io",
- "fetchedAt": "2026-11-30T08:38:34.137Z",
+ "fetchedAt": "2026-11-30T09:54:59.487Z",
  "about": {
   "repo": "hanzallah-io",
   "lines": [
@@ -12,7 +12,7 @@
    "",
    "[GitHub](https://github.com/hanzallah-io)",
    "[LinkedIn](https://linkedin.com/in/hanzallah-io)",
-   "[Resume](https://github.com/hanzallah-io/hanzallah-io.github.io/raw/main/assets/resume.pdf)"
+   "[Resume](assets/resume.pdf)"
   ]
  },
  "projects": [
@@ -596,7 +596,7 @@
   },
   {
    "label": "Resume",
-   "url": "https://github.com/hanzallah-io/hanzallah-io.github.io/raw/main/assets/resume.pdf"
+   "url": "assets/resume.pdf"
   }
  ],
  "more": [],
