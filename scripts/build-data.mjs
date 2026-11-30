@@ -48,7 +48,7 @@ function syncIdentity() {
   const ghUrl = `https://github.com/${encodeURIComponent(OWNER)}`;
   const barTitle = esc(ID.barTitle || ID.name.toUpperCase());
 
-  // Build header nav from config links (github, linkedin, resume)
+  // Build header nav from config links (github, linkedin, resume) for /site/
   const headerLinks = (CONFIG.links || [])
     .filter(l => ["GitHub", "LinkedIn", "Resume"].includes(l.label))
     .map(l => {
@@ -56,20 +56,20 @@ function syncIdentity() {
       const target = isExternal ? ` target="_blank" rel="noopener"` : "";
       return `<a href="${esc(l.url)}"${target}>${esc(l.label.toLowerCase())}</a>`;
     })
-    .join("  ");
+    .join("");
 
-  // index.html
+  // index.html (intro page) - NO nav, just brand
   let idx = read("index.html");
   idx = idx
     .replace(/<title>[^<]*<\/title>/, `<title>Muhammad Hanzallah | Blue Team · SOC Analyst</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Muhammad Hanzallah — Blue Team · SOC Analyst. Data Science student at UET Lahore building a career in defensive security. Multi-VM SOC lab, Proxmox homelab, Wazuh, Suricata, Volatility 3, MITRE ATT&CK.">`)
     .replace(/(<a class="brand"[^>]*>.*?<span>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
-    .replace(/<nav class="switch" aria-label="Elsewhere">[\s\S]*?<\/nav>/, `<nav class="switch" aria-label="Elsewhere">${headerLinks}</nav>`)
+    .replace(/<nav class="switch" aria-label="Elsewhere">[\s\S]*?<\/nav>/, ``)
     .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — ${tagline}</h1>`)
     .replace(/<p class="note" aria-hidden="true">\/\/ [^<]*<\/p>/, `<p class="note" aria-hidden="true">// ${tagline}</p>`);
   write("index.html", idx);
 
-  // site/index.html
+  // site/index.html - keep nav at top right on desktop, hide below 900px
   let sIdx = read("site/index.html");
   sIdx = sIdx
     .replace(/<title>[^<]*<\/title>/, `<title>Muhammad Hanzallah | Blue Team · SOC Analyst</title>`)

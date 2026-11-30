@@ -1807,6 +1807,11 @@ a.md-link:hover {
     font: 400 11px/13px "Plex Mono", ui-monospace, monospace;
   }
 
+  /* Hide header nav on /site/ below 900px - terminal's "ls links/" already shows links */
+  .frame-top .switch {
+    display: none;
+  }
+
   .tab-toggle {
     padding-left: var(--cell-w);
     color: var(--dim);
