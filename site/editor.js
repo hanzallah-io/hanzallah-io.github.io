@@ -370,7 +370,7 @@ function aboutSpec() {
   ["   ", "t-dim"],
   ["linkedin", "", "https://linkedin.com/in/hanzallah-io"],
   ["   ", "t-dim"],
-  ["resume", "", "assets/resume.pdf"],
+  ["resume", "", "/assets/resume.pdf"],
   ["   ", "t-dim"],
   ["email", "", "mailto:hanzallah.dev@gmail.com"]
 ] }] },

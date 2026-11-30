@@ -17,7 +17,7 @@
     { "label": "GitHub", "url": "https://github.com/hanzallah-io" },
     { "label": "LinkedIn", "url": "https://linkedin.com/in/hanzallah-io" },
     { "label": "Email", "url": "mailto:hanzallah.dev@gmail.com" },
-    { "label": "Resume", "url": "assets/resume.pdf" }
+    { "label": "Resume", "url": "/assets/resume.pdf" }
   ],
   "work": [
     {
